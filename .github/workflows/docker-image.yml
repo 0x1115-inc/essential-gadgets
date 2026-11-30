@@ -21,10 +21,12 @@ jobs:
       run: /bin/bash scripts/app/shorten_url/1_docker-image-build.sh
 
     - name: Docker Hub login
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       uses: docker/login-action@v3
       with:
         username: ${{ vars.DOCKERHUB_USERNAME_0x1115 }}
         password: ${{ secrets.DOCKERHUB_PASSWORD_0x1115 }}
 
     - name: Push Docker images
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       run: docker push 0x1115/shorten-url:latest
