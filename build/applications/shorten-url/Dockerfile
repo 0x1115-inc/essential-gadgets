@@ -1,4 +1,4 @@
-# Use the official Python base image with Alpine Linux
+# Use the Essential Gadgets Bootstrap base image
 FROM 0x1115/egb:latest
 
 # Set the working directory in the container
